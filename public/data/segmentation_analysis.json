@@ -1,86 +1,35 @@
 {
   "Global": {
-    "By Product Category": {
-      "Business Cards & Stationery": {
-        "Business cards": {},
-        "Visiting cards": {},
-        "Appointment cards": {},
-        "Others": {}
-      },
-      "Marketing Materials": {
-        "Flyers": {},
-        "Leaflets": {},
-        "Brochures": {},
-        "Booklets": {},
-        "Others": {}
-      },
-      "Signage & Display Graphics": {
-        "Banners": {},
-        "Roll-up banners": {},
-        "Posters": {},
-        "Others": {}
-      },
-      "Labels, Stickers & Decals": {
-        "Product labels": {},
-        "Shipping labels": {},
-        "Barcode labels": {},
-        "Others": {}
-      },
-      "Packaging Products": {
-        "Folding cartons": {},
-        "Corrugated boxes": {},
-        "Others": {}
-      },
-      "Custom Apparel & Textile Products": {
-        "T-shirts": {},
-        "Polo shirts": {},
-        "Others": {}
-      },
-      "Promotional Merchandise": {},
-      "Pens": {},
-      "Mugs": {},
-      "Others": {},
-      "Personalized Photo, Gift & Occasion Products": {
-        "Photo books": {},
-        "Photo prints": {},
-        "Others": {}
-      }
-    },
-    "By Printing Technology": {
-      "Digital Printing": {},
-      "Offset Printing": {},
-      "Screen Printing": {},
-      "Large Format Printing": {},
-      "Sublimation Printing": {},
-      "Flexographic Printing": {},
-      "Specialty Printing": {}
-    },
-    "By Order Fulfillment Method": {
-      "Print-on-Demand": {},
-      "Bulk / Volume Printing": {},
-      "Same-Day / Express Printing": {},
-      "Drop-shipping / White-label Fulfillment": {}
-    },
     "By Material Type": {
-      "Paper & Paperboard": {},
-      "Fabric & Textile Materials": {},
-      "Vinyl, Plastic & Synthetic Materials": {},
-      "Metal-Based Materials": {},
-      "Ceramic, Glass, Wood & Specialty Materials": {}
+      "Polyethylene (PE) Liner": {},
+      "Polypropylene (PP) Liner": {},
+      "Polyvinyl Chloride (PVC)": {},
+      "Others (Aluminum Foil Liners, etc.)": {}
     },
-    "By Customer Segment": {
-      "Small & Medium Businesses": {},
-      "Large Enterprises": {},
-      "Individual Consumers": {},
-      "Resellers & Print Brokers": {},
-      "Creative Professionals & Designers": {}
+    "By Type": {
+      "Standard Containers": {},
+      "Reefer Containers": {},
+      "Specialized Containers": {},
+      "Others (Dry Bulk Containers, etc.)": {}
     },
-    "By Application / End Use": {
-      "Business & Corporate Use": {},
-      "Advertising & Promotional Use": {},
-      "Retail & E-commerce Use": {},
-      "Personal & Social Occasion Use": {},
-      "Institutional Use": {}
+    "By Liner Design": {
+      "Pillow Type Liners": {},
+      "Bulkhead Type Liners": {},
+      "Baffle Type Liners": {},
+      "Door End Discharge Liners": {},
+      "Others (Bottom Discharge Liners, etc.)": {}
+    },
+    "By End-use Industry": {
+      "Food & Beverages": {},
+      "Chemicals & Petrochemicals": {},
+      "Pharmaceuticals": {},
+      "Agriculture Products": {},
+      "Mining & Minerals": {},
+      "Others (Textiles, etc.)": {}
+    },
+    "By Distribution Channel": {
+      "Direct": {},
+      "Indirect (Via Distributors)": {}
     },
     "By Region": {
       "North America": {

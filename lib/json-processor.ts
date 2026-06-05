@@ -1472,9 +1472,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Custom Printing Market',
+      market_name: 'Container Liner Market',
       market_type: 'Market Analysis',
-      industry: 'Printing & Packaging',
+      industry: 'Container Liners & Bulk Packaging',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,

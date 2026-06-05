@@ -11,128 +11,47 @@ const regions = {
   "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
 };
 
-// Hierarchical product categories (parent → child shares within parent)
-const productCategories = [
-  {
-    name: "Business Cards & Stationery",
-    share: 0.12,
-    children: {
-      "Business cards": 0.30,
-      "Visiting cards": 0.25,
-      "Appointment cards": 0.20,
-      "Others": 0.25
-    }
-  },
-  {
-    name: "Marketing Materials",
-    share: 0.15,
-    children: {
-      "Flyers": 0.25,
-      "Leaflets": 0.20,
-      "Brochures": 0.25,
-      "Booklets": 0.15,
-      "Others": 0.15
-    }
-  },
-  {
-    name: "Signage & Display Graphics",
-    share: 0.14,
-    children: {
-      "Banners": 0.35,
-      "Roll-up banners": 0.25,
-      "Posters": 0.25,
-      "Others": 0.15
-    }
-  },
-  {
-    name: "Labels, Stickers & Decals",
-    share: 0.13,
-    children: {
-      "Product labels": 0.35,
-      "Shipping labels": 0.30,
-      "Barcode labels": 0.20,
-      "Others": 0.15
-    }
-  },
-  {
-    name: "Packaging Products",
-    share: 0.16,
-    children: {
-      "Folding cartons": 0.55,
-      "Corrugated boxes": 0.35,
-      "Others": 0.10
-    }
-  },
-  {
-    name: "Custom Apparel & Textile Products",
-    share: 0.10,
-    children: {
-      "T-shirts": 0.50,
-      "Polo shirts": 0.35,
-      "Others": 0.15
-    }
-  },
-  { name: "Promotional Merchandise", share: 0.08, children: null },
-  { name: "Pens", share: 0.03, children: null },
-  { name: "Mugs", share: 0.02, children: null },
-  { name: "Others", share: 0.02, children: null },
-  {
-    name: "Personalized Photo, Gift & Occasion Products",
-    share: 0.05,
-    children: {
-      "Photo books": 0.40,
-      "Photo prints": 0.35,
-      "Others": 0.25
-    }
-  }
-];
-
-// Flat segment types (each represents 100% of market from a different axis)
+// Container liner market segment types (each represents 100% of market from a different axis)
 const flatSegmentTypes = {
-  "By Printing Technology": {
-    "Digital Printing": 0.22,
-    "Offset Printing": 0.20,
-    "Screen Printing": 0.12,
-    "Large Format Printing": 0.18,
-    "Sublimation Printing": 0.10,
-    "Flexographic Printing": 0.10,
-    "Specialty Printing": 0.08
-  },
-  "By Order Fulfillment Method": {
-    "Print-on-Demand": 0.28,
-    "Bulk / Volume Printing": 0.35,
-    "Same-Day / Express Printing": 0.15,
-    "Drop-shipping / White-label Fulfillment": 0.22
-  },
   "By Material Type": {
-    "Paper & Paperboard": 0.35,
-    "Fabric & Textile Materials": 0.15,
-    "Vinyl, Plastic & Synthetic Materials": 0.20,
-    "Metal-Based Materials": 0.08,
-    "Ceramic, Glass, Wood & Specialty Materials": 0.22
+    "Polyethylene (PE) Liner": 0.38,
+    "Polypropylene (PP) Liner": 0.32,
+    "Polyvinyl Chloride (PVC)": 0.18,
+    "Others (Aluminum Foil Liners, etc.)": 0.12
   },
-  "By Customer Segment": {
-    "Small & Medium Businesses": 0.32,
-    "Large Enterprises": 0.25,
-    "Individual Consumers": 0.20,
-    "Resellers & Print Brokers": 0.13,
-    "Creative Professionals & Designers": 0.10
+  "By Type": {
+    "Standard Containers": 0.45,
+    "Reefer Containers": 0.22,
+    "Specialized Containers": 0.18,
+    "Others (Dry Bulk Containers, etc.)": 0.15
   },
-  "By Application / End Use": {
-    "Business & Corporate Use": 0.28,
-    "Advertising & Promotional Use": 0.24,
-    "Retail & E-commerce Use": 0.20,
-    "Personal & Social Occasion Use": 0.16,
-    "Institutional Use": 0.12
+  "By Liner Design": {
+    "Pillow Type Liners": 0.35,
+    "Bulkhead Type Liners": 0.25,
+    "Baffle Type Liners": 0.18,
+    "Door End Discharge Liners": 0.12,
+    "Others (Bottom Discharge Liners, etc.)": 0.10
+  },
+  "By End-use Industry": {
+    "Food & Beverages": 0.28,
+    "Chemicals & Petrochemicals": 0.22,
+    "Pharmaceuticals": 0.15,
+    "Agriculture Products": 0.12,
+    "Mining & Minerals": 0.10,
+    "Others (Textiles, etc.)": 0.13
+  },
+  "By Distribution Channel": {
+    "Direct": 0.42,
+    "Indirect (Via Distributors)": 0.58
   }
 };
 
 const regionBaseValues = {
-  "North America": 85000,
-  "Europe": 65000,
-  "Asia Pacific": 95000,
-  "Latin America": 12000,
-  "Middle East & Africa": 8000
+  "North America": 62000,
+  "Europe": 48000,
+  "Asia Pacific": 78000,
+  "Latin America": 9500,
+  "Middle East & Africa": 6500
 };
 
 const countryShares = {
@@ -144,66 +63,48 @@ const countryShares = {
 };
 
 const regionGrowthRates = {
-  "North America": 0.065,
-  "Europe": 0.058,
-  "Asia Pacific": 0.092,
-  "Latin America": 0.072,
-  "Middle East & Africa": 0.078
+  "North America": 0.058,
+  "Europe": 0.052,
+  "Asia Pacific": 0.078,
+  "Latin America": 0.065,
+  "Middle East & Africa": 0.068
 };
 
 const segmentGrowthMultipliers = {
-  "By Product Category": {
-    "Business Cards & Stationery": 0.95,
-    "Marketing Materials": 1.05,
-    "Signage & Display Graphics": 1.08,
-    "Labels, Stickers & Decals": 1.10,
-    "Packaging Products": 1.02,
-    "Custom Apparel & Textile Products": 1.12,
-    "Promotional Merchandise": 1.06,
-    "Pens": 0.98,
-    "Mugs": 1.04,
-    "Others": 1.00,
-    "Personalized Photo, Gift & Occasion Products": 1.15
-  },
-  "By Printing Technology": {
-    "Digital Printing": 1.12,
-    "Offset Printing": 0.92,
-    "Screen Printing": 0.98,
-    "Large Format Printing": 1.08,
-    "Sublimation Printing": 1.15,
-    "Flexographic Printing": 1.02,
-    "Specialty Printing": 1.06
-  },
-  "By Order Fulfillment Method": {
-    "Print-on-Demand": 1.18,
-    "Bulk / Volume Printing": 0.95,
-    "Same-Day / Express Printing": 1.12,
-    "Drop-shipping / White-label Fulfillment": 1.10
-  },
   "By Material Type": {
-    "Paper & Paperboard": 0.96,
-    "Fabric & Textile Materials": 1.10,
-    "Vinyl, Plastic & Synthetic Materials": 1.05,
-    "Metal-Based Materials": 1.08,
-    "Ceramic, Glass, Wood & Specialty Materials": 1.02
+    "Polyethylene (PE) Liner": 1.04,
+    "Polypropylene (PP) Liner": 1.08,
+    "Polyvinyl Chloride (PVC)": 0.96,
+    "Others (Aluminum Foil Liners, etc.)": 1.02
   },
-  "By Customer Segment": {
-    "Small & Medium Businesses": 1.08,
-    "Large Enterprises": 0.98,
-    "Individual Consumers": 1.12,
-    "Resellers & Print Brokers": 1.05,
-    "Creative Professionals & Designers": 1.10
+  "By Type": {
+    "Standard Containers": 0.98,
+    "Reefer Containers": 1.10,
+    "Specialized Containers": 1.06,
+    "Others (Dry Bulk Containers, etc.)": 1.04
   },
-  "By Application / End Use": {
-    "Business & Corporate Use": 0.98,
-    "Advertising & Promotional Use": 1.06,
-    "Retail & E-commerce Use": 1.14,
-    "Personal & Social Occasion Use": 1.10,
-    "Institutional Use": 1.02
+  "By Liner Design": {
+    "Pillow Type Liners": 1.05,
+    "Bulkhead Type Liners": 1.02,
+    "Baffle Type Liners": 1.08,
+    "Door End Discharge Liners": 1.06,
+    "Others (Bottom Discharge Liners, etc.)": 1.03
+  },
+  "By End-use Industry": {
+    "Food & Beverages": 1.06,
+    "Chemicals & Petrochemicals": 1.04,
+    "Pharmaceuticals": 1.10,
+    "Agriculture Products": 1.02,
+    "Mining & Minerals": 0.98,
+    "Others (Textiles, etc.)": 1.00
+  },
+  "By Distribution Channel": {
+    "Direct": 1.05,
+    "Indirect (Via Distributors)": 0.98
   }
 };
 
-const volumePerMillionUSD = 8500;
+const volumePerMillionUSD = 1200;
 
 let seed = 42;
 function seededRandom() {
@@ -241,27 +142,6 @@ function getGrowthMultiplier(segType, segName) {
   return 1.0;
 }
 
-function buildProductCategoryNode(categoryBase, growthRate, category, roundFn) {
-  if (!category.children) {
-    return generateTimeSeries(categoryBase, growthRate, roundFn);
-  }
-
-  const node = {};
-  const parentSeries = generateTimeSeries(categoryBase, growthRate, roundFn);
-
-  for (const year of years) {
-    node[year] = parentSeries[year];
-  }
-
-  for (const [childName, childShare] of Object.entries(category.children)) {
-    const childBase = categoryBase * childShare;
-    const childGrowth = growthRate * (0.98 + seededRandom() * 0.04);
-    node[childName] = generateTimeSeries(childBase, childGrowth, roundFn);
-  }
-
-  return node;
-}
-
 function buildFlatSegmentType(segType, segments, geoBase, geoGrowth, roundFn) {
   const result = {};
   for (const [segName, share] of Object.entries(segments)) {
@@ -272,20 +152,8 @@ function buildFlatSegmentType(segType, segments, geoBase, geoGrowth, roundFn) {
   return result;
 }
 
-function buildProductCategorySegment(geoBase, geoGrowth, roundFn) {
-  const result = {};
-  for (const category of productCategories) {
-    const catGrowth = geoGrowth * getGrowthMultiplier("By Product Category", category.name);
-    const catBase = geoBase * category.share;
-    result[category.name] = buildProductCategoryNode(catBase, catGrowth, category, roundFn);
-  }
-  return result;
-}
-
 function generateGeoData(geoBase, geoGrowth, roundFn) {
   const geoData = {};
-
-  geoData["By Product Category"] = buildProductCategorySegment(geoBase, geoGrowth, roundFn);
 
   for (const [segType, segments] of Object.entries(flatSegmentTypes)) {
     geoData[segType] = buildFlatSegmentType(segType, segments, geoBase, geoGrowth, roundFn);
@@ -298,35 +166,6 @@ function sumTimeSeries(seriesList) {
   const result = {};
   for (const year of years) {
     result[year] = roundTo1(seriesList.reduce((sum, s) => sum + (s[year] || 0), 0));
-  }
-  return result;
-}
-
-function aggregateHierarchicalNodes(nodes) {
-  const result = {};
-  for (const category of productCategories) {
-    const categoryNodes = nodes.map(n => n[category.name]);
-    if (!category.children) {
-      result[category.name] = sumTimeSeries(categoryNodes);
-      continue;
-    }
-
-    const parentSeries = sumTimeSeries(categoryNodes.map(n => {
-      const s = {};
-      for (const year of years) s[year] = n[year] || 0;
-      return s;
-    }));
-
-    const aggregated = {};
-    for (const year of years) {
-      aggregated[year] = parentSeries[year];
-    }
-
-    for (const childName of Object.keys(category.children)) {
-      aggregated[childName] = sumTimeSeries(categoryNodes.map(n => n[childName]));
-    }
-
-    result[category.name] = aggregated;
   }
   return result;
 }
@@ -371,15 +210,10 @@ function generateData(isVolume) {
     }
   }
 
-  // Global geography
   const globalBase = Object.values(regionBaseValues).reduce((a, b) => a + b, 0) * multiplier;
-  const globalGrowth = 0.072;
+  const globalGrowth = 0.065;
 
   data["Global"] = {};
-  data["Global"]["By Product Category"] = aggregateHierarchicalNodes(
-    Object.values(regionGeoData).map(g => g["By Product Category"])
-  );
-
   for (const segType of Object.keys(flatSegmentTypes)) {
     data["Global"][segType] = aggregateFlatSegmentType(
       segType,
@@ -399,18 +233,6 @@ function generateData(isVolume) {
 
 function buildSegmentationAnalysis() {
   const analysis = { Global: {} };
-
-  analysis.Global["By Product Category"] = {};
-  for (const category of productCategories) {
-    if (category.children) {
-      analysis.Global["By Product Category"][category.name] = {};
-      for (const childName of Object.keys(category.children)) {
-        analysis.Global["By Product Category"][category.name][childName] = {};
-      }
-    } else {
-      analysis.Global["By Product Category"][category.name] = {};
-    }
-  }
 
   for (const [segType, segments] of Object.entries(flatSegmentTypes)) {
     analysis.Global[segType] = {};
@@ -444,4 +266,4 @@ fs.writeFileSync(path.join(outDir, 'segmentation_analysis.json'), JSON.stringify
 console.log('Generated value.json, volume.json, and segmentation_analysis.json');
 console.log('Geographies:', Object.keys(valueData).length);
 console.log('Segment types:', Object.keys(valueData['Global']).filter(k => k !== 'By Region'));
-console.log('By Product Category top-level:', Object.keys(valueData['Global']['By Product Category']));
+console.log('By Material Type segments:', Object.keys(valueData['Global']['By Material Type']));

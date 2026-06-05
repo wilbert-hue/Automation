@@ -57,7 +57,7 @@ function rankGeographies(
 ): string[] {
   if (!data) return []
 
-  const segmentType = getFirstSegmentType(data) || 'By Product Category'
+  const segmentType = getFirstSegmentType(data) || 'By Material Type'
   const records = getLeafRecordsForSegmentType(data, segmentType)
   const regions = new Set(getRegions(data))
   const countries = getAllCountries(data)
@@ -170,7 +170,7 @@ export function createTopMarketFilters(data: ComparisonData | null): Partial<Fil
     viewMode: 'geography-mode',
     geographies: topRegions,
     segments: firstLevelSegments,
-    segmentType: firstSegmentType || 'By Product Category',
+    segmentType: firstSegmentType || 'By Material Type',
     yearRange: [2023, 2027],
     dataType: 'value',
   }
@@ -198,7 +198,7 @@ export function createGrowthLeadersFilters(data: ComparisonData | null): Partial
     viewMode: 'geography-mode',
     geographies: topRegions,
     segments: firstLevelSegments,
-    segmentType: firstSegmentType || 'By Product Category',
+    segmentType: firstSegmentType || 'By Material Type',
     yearRange: [2025, 2031],
     dataType: 'value',
   }
@@ -226,7 +226,7 @@ export function createEmergingMarketsFilters(data: ComparisonData | null): Parti
     viewMode: 'geography-mode',
     geographies: topCountries,
     segments: firstLevelSegments,
-    segmentType: firstSegmentType || 'By Product Category',
+    segmentType: firstSegmentType || 'By Material Type',
     yearRange: [2025, 2031],
     dataType: 'value',
   }
