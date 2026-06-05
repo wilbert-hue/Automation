@@ -1,10 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// Years: 2021-2033
 const years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
 
-// Geographies with their region grouping
 const regions = {
   "North America": ["U.S.", "Canada"],
   "Europe": ["U.K.", "Germany", "Italy", "France", "Spain", "Russia", "Rest of Europe"],
@@ -13,101 +11,207 @@ const regions = {
   "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
 };
 
-// New segment definitions with market share splits (proportions within each segment type)
-const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+// Hierarchical product categories (parent → child shares within parent)
+const productCategories = [
+  {
+    name: "Business Cards & Stationery",
+    share: 0.12,
+    children: {
+      "Business cards": 0.30,
+      "Visiting cards": 0.25,
+      "Appointment cards": 0.20,
+      "Others": 0.25
+    }
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  {
+    name: "Marketing Materials",
+    share: 0.15,
+    children: {
+      "Flyers": 0.25,
+      "Leaflets": 0.20,
+      "Brochures": 0.25,
+      "Booklets": 0.15,
+      "Others": 0.15
+    }
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  {
+    name: "Signage & Display Graphics",
+    share: 0.14,
+    children: {
+      "Banners": 0.35,
+      "Roll-up banners": 0.25,
+      "Posters": 0.25,
+      "Others": 0.15
+    }
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+  {
+    name: "Labels, Stickers & Decals",
+    share: 0.13,
+    children: {
+      "Product labels": 0.35,
+      "Shipping labels": 0.30,
+      "Barcode labels": 0.20,
+      "Others": 0.15
+    }
+  },
+  {
+    name: "Packaging Products",
+    share: 0.16,
+    children: {
+      "Folding cartons": 0.55,
+      "Corrugated boxes": 0.35,
+      "Others": 0.10
+    }
+  },
+  {
+    name: "Custom Apparel & Textile Products",
+    share: 0.10,
+    children: {
+      "T-shirts": 0.50,
+      "Polo shirts": 0.35,
+      "Others": 0.15
+    }
+  },
+  { name: "Promotional Merchandise", share: 0.08, children: null },
+  { name: "Pens", share: 0.03, children: null },
+  { name: "Mugs", share: 0.02, children: null },
+  { name: "Others", share: 0.02, children: null },
+  {
+    name: "Personalized Photo, Gift & Occasion Products",
+    share: 0.05,
+    children: {
+      "Photo books": 0.40,
+      "Photo prints": 0.35,
+      "Others": 0.25
+    }
+  }
+];
+
+// Flat segment types (each represents 100% of market from a different axis)
+const flatSegmentTypes = {
+  "By Printing Technology": {
+    "Digital Printing": 0.22,
+    "Offset Printing": 0.20,
+    "Screen Printing": 0.12,
+    "Large Format Printing": 0.18,
+    "Sublimation Printing": 0.10,
+    "Flexographic Printing": 0.10,
+    "Specialty Printing": 0.08
+  },
+  "By Order Fulfillment Method": {
+    "Print-on-Demand": 0.28,
+    "Bulk / Volume Printing": 0.35,
+    "Same-Day / Express Printing": 0.15,
+    "Drop-shipping / White-label Fulfillment": 0.22
+  },
+  "By Material Type": {
+    "Paper & Paperboard": 0.35,
+    "Fabric & Textile Materials": 0.15,
+    "Vinyl, Plastic & Synthetic Materials": 0.20,
+    "Metal-Based Materials": 0.08,
+    "Ceramic, Glass, Wood & Specialty Materials": 0.22
+  },
+  "By Customer Segment": {
+    "Small & Medium Businesses": 0.32,
+    "Large Enterprises": 0.25,
+    "Individual Consumers": 0.20,
+    "Resellers & Print Brokers": 0.13,
+    "Creative Professionals & Designers": 0.10
+  },
+  "By Application / End Use": {
+    "Business & Corporate Use": 0.28,
+    "Advertising & Promotional Use": 0.24,
+    "Retail & E-commerce Use": 0.20,
+    "Personal & Social Occasion Use": 0.16,
+    "Institutional Use": 0.12
   }
 };
 
-// Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "North America": 85000,
+  "Europe": 65000,
+  "Asia Pacific": 95000,
+  "Latin America": 12000,
+  "Middle East & Africa": 8000
 };
 
-// Country share within region (must sum to ~1.0)
 const countryShares = {
-  "North America": { "U.S.": 0.82, "Canada": 0.18 },
-  "Europe": { "U.K.": 0.18, "Germany": 0.22, "Italy": 0.12, "France": 0.16, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.14 },
-  "Asia Pacific": { "China": 0.28, "India": 0.12, "Japan": 0.25, "South Korea": 0.12, "ASEAN": 0.10, "Australia": 0.07, "Rest of Asia Pacific": 0.06 },
-  "Latin America": { "Brazil": 0.45, "Argentina": 0.15, "Mexico": 0.25, "Rest of Latin America": 0.15 },
-  "Middle East & Africa": { "GCC": 0.45, "South Africa": 0.25, "Rest of Middle East & Africa": 0.30 }
+  "North America": { "U.S.": 0.88, "Canada": 0.12 },
+  "Europe": { "U.K.": 0.16, "Germany": 0.20, "Italy": 0.12, "France": 0.14, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.20 },
+  "Asia Pacific": { "China": 0.32, "India": 0.14, "Japan": 0.18, "South Korea": 0.10, "ASEAN": 0.12, "Australia": 0.06, "Rest of Asia Pacific": 0.08 },
+  "Latin America": { "Brazil": 0.42, "Argentina": 0.12, "Mexico": 0.28, "Rest of Latin America": 0.18 },
+  "Middle East & Africa": { "GCC": 0.40, "South Africa": 0.22, "Rest of Middle East & Africa": 0.38 }
 };
 
-// Growth rates (CAGR) per region - slightly different for variety
 const regionGrowthRates = {
-  "North America": 0.115,
-  "Europe": 0.108,
-  "Asia Pacific": 0.145,
-  "Latin America": 0.125,
-  "Middle East & Africa": 0.118
+  "North America": 0.065,
+  "Europe": 0.058,
+  "Asia Pacific": 0.092,
+  "Latin America": 0.072,
+  "Middle East & Africa": 0.078
 };
 
-// Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Product Category": {
+    "Business Cards & Stationery": 0.95,
+    "Marketing Materials": 1.05,
+    "Signage & Display Graphics": 1.08,
+    "Labels, Stickers & Decals": 1.10,
+    "Packaging Products": 1.02,
+    "Custom Apparel & Textile Products": 1.12,
+    "Promotional Merchandise": 1.06,
+    "Pens": 0.98,
+    "Mugs": 1.04,
+    "Others": 1.00,
+    "Personalized Photo, Gift & Occasion Products": 1.15
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By Printing Technology": {
+    "Digital Printing": 1.12,
+    "Offset Printing": 0.92,
+    "Screen Printing": 0.98,
+    "Large Format Printing": 1.08,
+    "Sublimation Printing": 1.15,
+    "Flexographic Printing": 1.02,
+    "Specialty Printing": 1.06
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Order Fulfillment Method": {
+    "Print-on-Demand": 1.18,
+    "Bulk / Volume Printing": 0.95,
+    "Same-Day / Express Printing": 1.12,
+    "Drop-shipping / White-label Fulfillment": 1.10
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+  "By Material Type": {
+    "Paper & Paperboard": 0.96,
+    "Fabric & Textile Materials": 1.10,
+    "Vinyl, Plastic & Synthetic Materials": 1.05,
+    "Metal-Based Materials": 1.08,
+    "Ceramic, Glass, Wood & Specialty Materials": 1.02
+  },
+  "By Customer Segment": {
+    "Small & Medium Businesses": 1.08,
+    "Large Enterprises": 0.98,
+    "Individual Consumers": 1.12,
+    "Resellers & Print Brokers": 1.05,
+    "Creative Professionals & Designers": 1.10
+  },
+  "By Application / End Use": {
+    "Business & Corporate Use": 0.98,
+    "Advertising & Promotional Use": 1.06,
+    "Retail & E-commerce Use": 1.14,
+    "Personal & Social Occasion Use": 1.10,
+    "Institutional Use": 1.02
   }
 };
 
-// Volume multiplier: units per USD Million (rough: ~500 units per $1M for perfusion devices)
-const volumePerMillionUSD = 480;
+const volumePerMillionUSD = 8500;
 
-// Seeded pseudo-random for reproducibility
 let seed = 42;
 function seededRandom() {
   seed = (seed * 16807 + 0) % 2147483647;
   return (seed - 1) / 2147483646;
 }
 
-function addNoise(value, noiseLevel = 0.03) {
+function addNoise(value, noiseLevel = 0.025) {
   return value * (1 + (seededRandom() - 0.5) * 2 * noiseLevel);
 }
 
@@ -129,75 +233,215 @@ function generateTimeSeries(baseValue, growthRate, roundFn) {
   return series;
 }
 
+function getGrowthMultiplier(segType, segName) {
+  const multipliers = segmentGrowthMultipliers[segType];
+  if (multipliers && multipliers[segName] !== undefined) {
+    return multipliers[segName];
+  }
+  return 1.0;
+}
+
+function buildProductCategoryNode(categoryBase, growthRate, category, roundFn) {
+  if (!category.children) {
+    return generateTimeSeries(categoryBase, growthRate, roundFn);
+  }
+
+  const node = {};
+  const parentSeries = generateTimeSeries(categoryBase, growthRate, roundFn);
+
+  for (const year of years) {
+    node[year] = parentSeries[year];
+  }
+
+  for (const [childName, childShare] of Object.entries(category.children)) {
+    const childBase = categoryBase * childShare;
+    const childGrowth = growthRate * (0.98 + seededRandom() * 0.04);
+    node[childName] = generateTimeSeries(childBase, childGrowth, roundFn);
+  }
+
+  return node;
+}
+
+function buildFlatSegmentType(segType, segments, geoBase, geoGrowth, roundFn) {
+  const result = {};
+  for (const [segName, share] of Object.entries(segments)) {
+    const segGrowth = geoGrowth * getGrowthMultiplier(segType, segName);
+    const segBase = geoBase * share;
+    result[segName] = generateTimeSeries(segBase, segGrowth, roundFn);
+  }
+  return result;
+}
+
+function buildProductCategorySegment(geoBase, geoGrowth, roundFn) {
+  const result = {};
+  for (const category of productCategories) {
+    const catGrowth = geoGrowth * getGrowthMultiplier("By Product Category", category.name);
+    const catBase = geoBase * category.share;
+    result[category.name] = buildProductCategoryNode(catBase, catGrowth, category, roundFn);
+  }
+  return result;
+}
+
+function generateGeoData(geoBase, geoGrowth, roundFn) {
+  const geoData = {};
+
+  geoData["By Product Category"] = buildProductCategorySegment(geoBase, geoGrowth, roundFn);
+
+  for (const [segType, segments] of Object.entries(flatSegmentTypes)) {
+    geoData[segType] = buildFlatSegmentType(segType, segments, geoBase, geoGrowth, roundFn);
+  }
+
+  return geoData;
+}
+
+function sumTimeSeries(seriesList) {
+  const result = {};
+  for (const year of years) {
+    result[year] = roundTo1(seriesList.reduce((sum, s) => sum + (s[year] || 0), 0));
+  }
+  return result;
+}
+
+function aggregateHierarchicalNodes(nodes) {
+  const result = {};
+  for (const category of productCategories) {
+    const categoryNodes = nodes.map(n => n[category.name]);
+    if (!category.children) {
+      result[category.name] = sumTimeSeries(categoryNodes);
+      continue;
+    }
+
+    const parentSeries = sumTimeSeries(categoryNodes.map(n => {
+      const s = {};
+      for (const year of years) s[year] = n[year] || 0;
+      return s;
+    }));
+
+    const aggregated = {};
+    for (const year of years) {
+      aggregated[year] = parentSeries[year];
+    }
+
+    for (const childName of Object.keys(category.children)) {
+      aggregated[childName] = sumTimeSeries(categoryNodes.map(n => n[childName]));
+    }
+
+    result[category.name] = aggregated;
+  }
+  return result;
+}
+
+function aggregateFlatSegmentType(segType, nodes) {
+  const segments = flatSegmentTypes[segType];
+  const result = {};
+  for (const segName of Object.keys(segments)) {
+    result[segName] = sumTimeSeries(nodes.map(n => n[segName]));
+  }
+  return result;
+}
+
 function generateData(isVolume) {
   const data = {};
   const roundFn = isVolume ? roundToInt : roundTo1;
   const multiplier = isVolume ? volumePerMillionUSD : 1;
+  const regionGeoData = {};
 
-  // Generate data for each region and country
   for (const [regionName, countries] of Object.entries(regions)) {
     const regionBase = regionBaseValues[regionName] * multiplier;
     const regionGrowth = regionGrowthRates[regionName];
 
-    // Region-level data
-    data[regionName] = {};
-    for (const [segType, segments] of Object.entries(segmentTypes)) {
-      data[regionName][segType] = {};
-      for (const [segName, share] of Object.entries(segments)) {
-        const segGrowth = regionGrowth * segmentGrowthMultipliers[segType][segName];
-        const segBase = regionBase * share;
-        data[regionName][segType][segName] = generateTimeSeries(segBase, segGrowth, roundFn);
-      }
-    }
+    regionGeoData[regionName] = generateGeoData(regionBase, regionGrowth, roundFn);
+    data[regionName] = regionGeoData[regionName];
 
-    // Add "By Country" for each region
     data[regionName]["By Country"] = {};
     for (const country of countries) {
       const cShare = countryShares[regionName][country];
-      // Use a slight variation of region growth per country
       const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.06;
       const countryBase = regionBase * cShare;
       const countryGrowth = regionGrowth * countryGrowthVariation;
       data[regionName]["By Country"][country] = generateTimeSeries(countryBase, countryGrowth, roundFn);
     }
 
-    // Country-level data
     for (const country of countries) {
       const cShare = countryShares[regionName][country];
       const countryBase = regionBase * cShare;
       const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.04;
       const countryGrowth = regionGrowth * countryGrowthVariation;
-
-      data[country] = {};
-      for (const [segType, segments] of Object.entries(segmentTypes)) {
-        data[country][segType] = {};
-        for (const [segName, share] of Object.entries(segments)) {
-          const segGrowth = countryGrowth * segmentGrowthMultipliers[segType][segName];
-          const segBase = countryBase * share;
-          // Add slight country-specific variation to segment share
-          const shareVariation = 1 + (seededRandom() - 0.5) * 0.1;
-          data[country][segType][segName] = generateTimeSeries(segBase * shareVariation, segGrowth, roundFn);
-        }
-      }
+      data[country] = generateGeoData(countryBase, countryGrowth, roundFn);
     }
+  }
+
+  // Global geography
+  const globalBase = Object.values(regionBaseValues).reduce((a, b) => a + b, 0) * multiplier;
+  const globalGrowth = 0.072;
+
+  data["Global"] = {};
+  data["Global"]["By Product Category"] = aggregateHierarchicalNodes(
+    Object.values(regionGeoData).map(g => g["By Product Category"])
+  );
+
+  for (const segType of Object.keys(flatSegmentTypes)) {
+    data["Global"][segType] = aggregateFlatSegmentType(
+      segType,
+      Object.values(regionGeoData).map(g => g[segType])
+    );
+  }
+
+  data["Global"]["By Region"] = {};
+  for (const regionName of Object.keys(regions)) {
+    const regionBase = regionBaseValues[regionName] * multiplier;
+    const regionGrowth = regionGrowthRates[regionName];
+    data["Global"]["By Region"][regionName] = generateTimeSeries(regionBase, regionGrowth, roundFn);
   }
 
   return data;
 }
 
-// Generate both datasets
+function buildSegmentationAnalysis() {
+  const analysis = { Global: {} };
+
+  analysis.Global["By Product Category"] = {};
+  for (const category of productCategories) {
+    if (category.children) {
+      analysis.Global["By Product Category"][category.name] = {};
+      for (const childName of Object.keys(category.children)) {
+        analysis.Global["By Product Category"][category.name][childName] = {};
+      }
+    } else {
+      analysis.Global["By Product Category"][category.name] = {};
+    }
+  }
+
+  for (const [segType, segments] of Object.entries(flatSegmentTypes)) {
+    analysis.Global[segType] = {};
+    for (const segName of Object.keys(segments)) {
+      analysis.Global[segType][segName] = {};
+    }
+  }
+
+  analysis.Global["By Region"] = {};
+  for (const [regionName, countries] of Object.entries(regions)) {
+    analysis.Global["By Region"][regionName] = {};
+    for (const country of countries) {
+      analysis.Global["By Region"][regionName][country] = {};
+    }
+  }
+
+  return analysis;
+}
+
 seed = 42;
 const valueData = generateData(false);
 seed = 7777;
 const volumeData = generateData(true);
+const segAnalysis = buildSegmentationAnalysis();
 
-// Write files
 const outDir = path.join(__dirname, 'public', 'data');
 fs.writeFileSync(path.join(outDir, 'value.json'), JSON.stringify(valueData, null, 2));
 fs.writeFileSync(path.join(outDir, 'volume.json'), JSON.stringify(volumeData, null, 2));
+fs.writeFileSync(path.join(outDir, 'segmentation_analysis.json'), JSON.stringify(segAnalysis, null, 2));
 
-console.log('Generated value.json and volume.json successfully');
-console.log('Value geographies:', Object.keys(valueData).length);
-console.log('Volume geographies:', Object.keys(volumeData).length);
-console.log('Segment types:', Object.keys(valueData['North America']));
-console.log('Sample - North America, By Type:', JSON.stringify(valueData['North America']['By Type'], null, 2));
+console.log('Generated value.json, volume.json, and segmentation_analysis.json');
+console.log('Geographies:', Object.keys(valueData).length);
+console.log('Segment types:', Object.keys(valueData['Global']).filter(k => k !== 'By Region'));
+console.log('By Product Category top-level:', Object.keys(valueData['Global']['By Product Category']));

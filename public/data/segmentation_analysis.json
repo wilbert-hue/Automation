@@ -1,28 +1,86 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Product Category": {
+      "Business Cards & Stationery": {
+        "Business cards": {},
+        "Visiting cards": {},
+        "Appointment cards": {},
+        "Others": {}
+      },
+      "Marketing Materials": {
+        "Flyers": {},
+        "Leaflets": {},
+        "Brochures": {},
+        "Booklets": {},
+        "Others": {}
+      },
+      "Signage & Display Graphics": {
+        "Banners": {},
+        "Roll-up banners": {},
+        "Posters": {},
+        "Others": {}
+      },
+      "Labels, Stickers & Decals": {
+        "Product labels": {},
+        "Shipping labels": {},
+        "Barcode labels": {},
+        "Others": {}
+      },
+      "Packaging Products": {
+        "Folding cartons": {},
+        "Corrugated boxes": {},
+        "Others": {}
+      },
+      "Custom Apparel & Textile Products": {
+        "T-shirts": {},
+        "Polo shirts": {},
+        "Others": {}
+      },
+      "Promotional Merchandise": {},
+      "Pens": {},
+      "Mugs": {},
+      "Others": {},
+      "Personalized Photo, Gift & Occasion Products": {
+        "Photo books": {},
+        "Photo prints": {},
+        "Others": {}
+      }
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Printing Technology": {
+      "Digital Printing": {},
+      "Offset Printing": {},
+      "Screen Printing": {},
+      "Large Format Printing": {},
+      "Sublimation Printing": {},
+      "Flexographic Printing": {},
+      "Specialty Printing": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Order Fulfillment Method": {
+      "Print-on-Demand": {},
+      "Bulk / Volume Printing": {},
+      "Same-Day / Express Printing": {},
+      "Drop-shipping / White-label Fulfillment": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By Material Type": {
+      "Paper & Paperboard": {},
+      "Fabric & Textile Materials": {},
+      "Vinyl, Plastic & Synthetic Materials": {},
+      "Metal-Based Materials": {},
+      "Ceramic, Glass, Wood & Specialty Materials": {}
+    },
+    "By Customer Segment": {
+      "Small & Medium Businesses": {},
+      "Large Enterprises": {},
+      "Individual Consumers": {},
+      "Resellers & Print Brokers": {},
+      "Creative Professionals & Designers": {}
+    },
+    "By Application / End Use": {
+      "Business & Corporate Use": {},
+      "Advertising & Promotional Use": {},
+      "Retail & E-commerce Use": {},
+      "Personal & Social Occasion Use": {},
+      "Institutional Use": {}
     },
     "By Region": {
       "North America": {
