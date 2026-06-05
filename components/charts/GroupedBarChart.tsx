@@ -217,13 +217,14 @@ export function GroupedBarChart({ title, height = 400 }: GroupedBarChartProps) {
         })
       } else if (filters.viewMode === 'geography-mode') {
         // Primary: geographies (bar groups), Secondary: segments (stacks)
-        // Use selected geographies instead of record geographies when Global data is used as fallback
+        const selectedGeographies = filters.geographies.filter(g => g !== 'Global')
         const hasOnlyGlobalRecords = filtered.every(r => r.geography === 'Global')
 
-        // If user selected non-Global geographies but we only have Global records, use selected geographies
-        const uniqueGeographies = (hasOnlyGlobalRecords && !filters.geographies.includes('Global'))
-          ? filters.geographies
-          : getUniqueGeographies(filtered)
+        const uniqueGeographies = selectedGeographies.length > 0
+          ? selectedGeographies
+          : ((hasOnlyGlobalRecords && !filters.geographies.includes('Global'))
+              ? filters.geographies
+              : getUniqueGeographies(filtered))
         const uniqueSegments = getUniqueSegments(filtered)
 
         stackedSeries = {
@@ -265,13 +266,16 @@ export function GroupedBarChart({ title, height = 400 }: GroupedBarChartProps) {
         // For segment mode with Level 2 aggregation, extract keys from prepared data
         series = extractSeriesFromPreparedData()
       } else {
-        // Geography mode - use selected geographies when Global data is used as fallback
+        // Geography mode - prefer explicitly selected geographies for bar groups
+        const selectedGeographies = filters.geographies.filter(g => g !== 'Global')
         const hasNonGlobalSelection = filters.geographies.some(g => g !== 'Global')
         const hasOnlyGlobalRecordsGeo = filtered.every(r => r.geography === 'Global')
 
-        series = (hasNonGlobalSelection && hasOnlyGlobalRecordsGeo && !filters.geographies.includes('Global'))
-          ? filters.geographies.filter(g => g !== 'Global')
-          : extractSeriesFromPreparedData()
+        series = selectedGeographies.length > 0
+          ? selectedGeographies
+          : ((hasNonGlobalSelection && hasOnlyGlobalRecordsGeo && !filters.geographies.includes('Global'))
+              ? filters.geographies.filter(g => g !== 'Global')
+              : extractSeriesFromPreparedData())
       }
     }
 

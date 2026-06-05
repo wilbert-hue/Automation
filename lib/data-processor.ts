@@ -1,6 +1,32 @@
 import type { DataRecord, FilterState, ChartDataPoint, HeatmapCell, ComparisonTableRow } from './types'
 
 /**
+ * Roll child geographies up to a selected parent region only when the child
+ * was not explicitly selected. Prevents merging U.S. into North America when
+ * both are selected for side-by-side comparison.
+ */
+function mapChildGeographyToSelectedParent(
+  geography: string,
+  selectedGeographies: string[],
+  regionToCountries: Record<string, string[]>
+): string {
+  if (selectedGeographies.includes(geography)) {
+    return geography
+  }
+
+  for (const [region, countries] of Object.entries(regionToCountries)) {
+    if (
+      countries.includes(geography) &&
+      selectedGeographies.includes(region)
+    ) {
+      return region
+    }
+  }
+
+  return geography
+}
+
+/**
  * Calculate proportional distribution shares for geographies based on "By Region" data.
  * When Global-level data needs to be distributed across selected geographies,
  * this uses actual regional market data instead of even distribution.
@@ -1004,13 +1030,12 @@ export function prepareGroupedBarData(
             }
           }
 
-          // Map child geography to parent if parent is selected
-          for (const [region, countries] of Object.entries(regionToCountriesStacked)) {
-            if (countries.includes(geography) && geographies.includes(region)) {
-              geography = region
-              break
-            }
-          }
+          // Map child geography to parent only when the child is not explicitly selected
+          geography = mapChildGeographyToSelectedParent(
+            geography,
+            geographies,
+            regionToCountriesStacked
+          )
 
           // Prevent double-counting: if this geography+segment has an aggregated record, skip leaf records
           if (aggregationLevel === null && geoSegmentAggregatedMap.has(geography)) {
@@ -1102,12 +1127,11 @@ export function prepareGroupedBarData(
             }
           }
 
-          for (const [region, countries] of Object.entries(regionToCountries)) {
-            if (countries.includes(record.geography) && geographies.includes(region)) {
-              mappedGeo = region
-              break
-            }
-          }
+          mappedGeo = mapChildGeographyToSelectedParent(
+            record.geography,
+            geographies,
+            regionToCountries
+          )
           key = mappedGeo
         } else if (viewMode === 'matrix') {
           key = `${record.geography}::${record.segment}`
@@ -1302,12 +1326,11 @@ export function prepareLineChartData(
           }
         }
 
-        for (const [region, countries] of Object.entries(regionToCountriesLine)) {
-          if (countries.includes(record.geography) && filters.geographies.includes(region)) {
-            mappedGeo = region
-            break
-          }
-        }
+        mappedGeo = mapChildGeographyToSelectedParent(
+          record.geography,
+          filters.geographies,
+          regionToCountriesLine
+        )
         key = mappedGeo
       } else if (viewMode === 'matrix') {
         // Lines represent geography-segment combinations
@@ -1909,15 +1932,11 @@ export function prepareIntelligentMultiLevelData(
         const selectedNonGlobal = geographies.filter(g => g !== 'Global')
         key = selectedNonGlobal[0] || record.geography
       } else {
-        // Map child geographies to parent if parent is selected
-        let mappedGeo = record.geography
-        for (const [region, countries] of Object.entries(regionToCountries)) {
-          if (countries.includes(record.geography) && geographies.includes(region)) {
-            mappedGeo = region
-            break
-          }
-        }
-        key = mappedGeo
+        key = mapChildGeographyToSelectedParent(
+          record.geography,
+          geographies,
+          regionToCountries
+        )
       }
     } else {
       key = record.geography
