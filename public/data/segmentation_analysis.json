@@ -1,70 +1,3058 @@
 {
   "Global": {
-    "By Material Type": {
-      "Polyethylene (PE) Liner": {},
-      "Polypropylene (PP) Liner": {},
-      "Polyvinyl Chloride (PVC)": {},
-      "Others (Aluminum Foil Liners, etc.)": {}
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
     },
-    "By Type": {
-      "Standard Containers": {},
-      "Reefer Containers": {},
-      "Specialized Containers": {},
-      "Others (Dry Bulk Containers, etc.)": {}
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
     },
-    "By Liner Design": {
-      "Pillow Type Liners": {},
-      "Bulkhead Type Liners": {},
-      "Baffle Type Liners": {},
-      "Door End Discharge Liners": {},
-      "Others (Bottom Discharge Liners, etc.)": {}
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
     },
     "By End-use Industry": {
-      "Food & Beverages": {},
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
       "Chemicals & Petrochemicals": {},
-      "Pharmaceuticals": {},
-      "Agriculture Products": {},
-      "Mining & Minerals": {},
-      "Others (Textiles, etc.)": {}
-    },
-    "By Distribution Channel": {
-      "Direct": {},
-      "Indirect (Via Distributors)": {}
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
     },
     "By Region": {
-      "North America": {
-        "U.S.": {},
-        "Canada": {}
+      "North America": {},
+      "Europe": {},
+      "Asia Pacific": {},
+      "Latin America": {},
+      "Middle East & Africa": {}
+    }
+  },
+  "North America": {
+    "By Country": {
+      "U.S.": {},
+      "Canada": {}
+    },
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
       },
-      "Europe": {
-        "U.K.": {},
-        "Germany": {},
-        "Italy": {},
-        "France": {},
-        "Spain": {},
-        "Russia": {},
-        "Rest of Europe": {}
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
       },
-      "Asia Pacific": {
-        "China": {},
-        "India": {},
-        "Japan": {},
-        "South Korea": {},
-        "ASEAN": {},
-        "Australia": {},
-        "Rest of Asia Pacific": {}
-      },
-      "Latin America": {
-        "Brazil": {},
-        "Argentina": {},
-        "Mexico": {},
-        "Rest of Latin America": {}
-      },
-      "Middle East & Africa": {
-        "GCC": {},
-        "South Africa": {},
-        "Rest of Middle East & Africa": {}
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
       }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Europe": {
+    "By Country": {
+      "U.K.": {},
+      "Germany": {},
+      "Italy": {},
+      "France": {},
+      "Spain": {},
+      "Russia": {},
+      "Rest of Europe": {}
+    },
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Asia Pacific": {
+    "By Country": {
+      "India": {},
+      "China": {},
+      "Japan": {},
+      "Australia": {},
+      "ASEAN": {},
+      "South Korea": {},
+      "Rest of Asia Pacific": {}
+    },
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Latin America": {
+    "By Country": {
+      "Brazil": {},
+      "Argentina": {},
+      "Mexico": {},
+      "Rest of Latin America": {}
+    },
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Middle East & Africa": {
+    "By Country": {
+      "South Africa": {},
+      "GCC": {},
+      "Rest of Middle East & Africa": {}
+    },
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "U.S.": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Canada": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "U.K.": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Germany": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "France": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Italy": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Spain": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Russia": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Rest of Europe": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "China": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "India": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Japan": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "South Korea": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "ASEAN": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Australia": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Rest of Asia Pacific": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Brazil": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Mexico": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Argentina": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Rest of Latin America": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "South Africa": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "GCC": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
+    }
+  },
+  "Rest of Middle East & Africa": {
+    "By Offering": {
+      "Hardware": {
+        "Industrial Controllers & Computing Hardware": {
+          "PLC (Programmable Logic Controllers)": {},
+          "PAC (Programmable Automation Controllers)": {},
+          "RTU (Remote Terminal Units)": {},
+          "Industrial PCs & Panel Computers": {},
+          "Edge Computing Devices & Gateways": {}
+        },
+        "Sensors & Instrumentation": {
+          "Process Sensors (Temperature, Pressure, Flow, Level)": {},
+          "Vision Cameras & Imaging Sensors": {},
+          "Measurement & Metrology Instruments": {},
+          "Proximity, Motion & Position Sensors": {}
+        },
+        "Networking & Communication Hardware": {
+          "Industrial Switches, Routers & Gateways": {},
+          "Wireless Access Points & Modems": {},
+          "Protocol Converters & I/O Modules": {}
+        },
+        "Drives, Actuators & Motion Control Hardware": {
+          "Variable Frequency Drives (VFDs) & Servo Drives": {},
+          "Electric & Pneumatic Actuators": {},
+          "Motion Controllers & Robotics Hardware": {}
+        },
+        "Safety & Protection Hardware": {
+          "Safety Relays, Emergency Stop Devices": {},
+          "Explosion-Proof & Hazardous Area Equipment": {},
+          "Power Conditioning & UPS Systems": {}
+        }
+      },
+      "Software": {
+        "Control & Automation Software": {
+          "SCADA Software": {},
+          "HMI Software": {},
+          "DCS Configuration & Engineering Software": {}
+        },
+        "Manufacturing Operations Software": {
+          "Manufacturing Execution Systems (MES)": {},
+          "Production Scheduling Software": {},
+          "Quality Management Software (QMS)": {}
+        },
+        "Industrial Connectivity & Data Software": {
+          "IIoT Platforms": {},
+          "Industrial Data Historians & Data Platforms": {},
+          "Device & Protocol Integration Middleware": {}
+        },
+        "Analytics, AI & Optimization Software": {
+          "Industrial Analytics & Manufacturing Intelligence Platforms": {},
+          "Industrial AI & Machine Learning Platforms": {},
+          "Asset Performance Management (APM) Software": {}
+        },
+        "Digital Manufacturing Software": {
+          "Digital Twin Platforms": {},
+          "Manufacturing Simulation & Virtual Commissioning Software": {},
+          "Production Planning & Capacity Optimization Software": {},
+          "Manufacturing Lifecycle Management (MLM) Software": {}
+        },
+        "Industrial Cybersecurity Software": {
+          "OT Network Security & Monitoring Platforms": {},
+          "Endpoint & Asset Security Software": {},
+          "OT Threat Detection & Response Software": {},
+          "Compliance & Risk Management Software": {}
+        }
+      },
+      "Services": {
+        "Engineering & Integration Services": {},
+        "Deployment & Installation Services": {},
+        "Training & Change Management Services": {},
+        "Managed & Operational Services": {},
+        "Maintenance, Support & Lifecycle Services": {}
+      }
+    },
+    "By Solution": {
+      "Industrial Control and Automation": {},
+      "Manufacturing Operations Management": {},
+      "Industrial Connectivity and Edge Solutions": {},
+      "Industrial Analytics, AI and Optimization Solutions": {},
+      "Digital Manufacturing and Simulation": {},
+      "Machine Vision and Automated Inspection": {},
+      "Industrial Safety Solutions": {},
+      "Industrial Cybersecurity and OT Security": {}
+    },
+    "By Deployment Model": {
+      "On-Premises": {},
+      "Cloud-Based": {},
+      "Hybrid (on-premises + cloud integration)": {}
+    },
+    "By End-use Industry": {
+      "Automotive & Mobility": {},
+      "Electronics & Semiconductor": {},
+      "Food & Beverage": {},
+      "Pharmaceuticals & Biotechnology": {},
+      "Chemicals & Petrochemicals": {},
+      "Oil & Gas": {},
+      "Power Generation & Utilities": {},
+      "Pulp, Paper & Packaging": {},
+      "Logistics, Warehousing & Material Handling": {},
+      "Aerospace & Defense": {},
+      "Medical Devices & Healthcare Manufacturing": {},
+      "Others (Textile & Apparel Manufacturing, Metals, Mining & Materials, etc.)": {}
     }
   }
 }

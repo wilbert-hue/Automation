@@ -39,10 +39,17 @@ export function GeographyMultiSelect() {
     const regions = geo.regions || []
     const countries = geo.countries || {}
     const hasHierarchy = regions.length > 0
-    const flatOptions = geo.all_geographies || []
+    const flatOptions = Array.from(new Set(geo.all_geographies || []))
 
     return { globalItems, regions, countries, hasHierarchy, flatOptions }
   }, [data])
+
+  // Keep all regions expanded so countries are visible in the tree
+  useEffect(() => {
+    if (regions.length > 0) {
+      setExpandedRegions(new Set(regions))
+    }
+  }, [regions])
 
   // Filter items based on search
   const searchResults = useMemo(() => {
@@ -75,7 +82,7 @@ export function GeographyMultiSelect() {
   const handleSelectAll = () => {
     if (!data) return
     updateFilters({
-      geographies: data.dimensions.geographies.all_geographies
+      geographies: flatOptions
     })
   }
 
@@ -112,36 +119,49 @@ export function GeographyMultiSelect() {
     const hasCountries = regionCountries.length > 0
 
     return (
-      <div key={region}>
+      <div key={region} className="border-l border-gray-200 ml-4">
         <div className="flex items-center hover:bg-blue-50">
-          {hasCountries && (
+          {hasCountries ? (
             <button
+              type="button"
               onClick={(e) => { e.stopPropagation(); toggleRegionExpand(region) }}
-              className="p-1 ml-1 hover:bg-gray-200 rounded"
+              className="p-1 ml-1 hover:bg-gray-200 rounded flex-shrink-0"
+              aria-label={isExpanded ? `Collapse ${region}` : `Expand ${region}`}
             >
               {isExpanded
-                ? <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
-                : <ChevronRight className="h-3.5 w-3.5 text-gray-500" />
+                ? <ChevronDown className="h-3.5 w-3.5 text-gray-600" />
+                : <ChevronRight className="h-3.5 w-3.5 text-gray-600" />
               }
             </button>
+          ) : (
+            <span className="w-6 flex-shrink-0" />
           )}
           <label
-            className="flex items-center py-1.5 cursor-pointer flex-1"
-            style={{ paddingLeft: hasCountries ? '2px' : '28px', paddingRight: '12px' }}
+            className="flex items-center py-1.5 cursor-pointer flex-1 min-w-0"
+            style={{ paddingRight: '12px' }}
           >
             <input
               type="checkbox"
               checked={filters.geographies.includes(region)}
               onChange={() => handleToggle(region)}
-              className="mr-2 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
+              className="mr-2 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 flex-shrink-0"
             />
-            <span className="text-sm text-black font-medium flex-1">{region}</span>
+            <span className="text-sm text-black font-medium flex-1 truncate">{region}</span>
+            {hasCountries && (
+              <span className="text-xs text-gray-500 mr-2 flex-shrink-0">
+                {regionCountries.length}
+              </span>
+            )}
             {filters.geographies.includes(region) && (
               <Check className="h-3.5 w-3.5 text-blue-600 flex-shrink-0" />
             )}
           </label>
         </div>
-        {isExpanded && regionCountries.map(country => renderCheckbox(country, 2))}
+        {hasCountries && isExpanded && (
+          <div className="ml-3 border-l border-gray-100">
+            {regionCountries.map(country => renderCheckbox(country, 1))}
+          </div>
+        )}
       </div>
     )
   }
@@ -192,30 +212,35 @@ export function GeographyMultiSelect() {
           </div>
 
           {/* Geography List */}
-          <div className="overflow-y-auto max-h-64">
+          <div className="overflow-y-auto max-h-64 py-1">
             {searchResults !== null ? (
-              // Search mode: flat list of matching results
               searchResults.length === 0 ? (
                 <div className="px-3 py-4 text-sm text-black text-center">
                   No geographies found matching your search
                 </div>
               ) : (
-                searchResults.map(geo => renderCheckbox(geo, 0))
+                searchResults.map(geo => {
+                  const parentRegion = regions.find(r => countries[r]?.includes(geo))
+                  if (parentRegion) {
+                    return (
+                      <div key={geo}>
+                        <div className="px-3 py-0.5 text-xs text-gray-500">{parentRegion}</div>
+                        {renderCheckbox(geo, 1)}
+                      </div>
+                    )
+                  }
+                  return renderCheckbox(geo, 0)
+                })
               )
             ) : hasHierarchy ? (
-              // Hierarchical mode
               <>
-                {/* Global items */}
                 {globalItems.map(geo => renderCheckbox(geo, 0))}
-                {/* Divider */}
                 {globalItems.length > 0 && regions.length > 0 && (
-                  <div className="border-t border-gray-200 my-1" />
+                  <div className="border-t border-gray-200 my-1 mx-3" />
                 )}
-                {/* Regions with expandable countries */}
                 {regions.map(region => renderRegion(region))}
               </>
             ) : (
-              // Flat mode (fallback)
               flatOptions.length === 0 ? (
                 <div className="px-3 py-4 text-sm text-black text-center">
                   No geographies available

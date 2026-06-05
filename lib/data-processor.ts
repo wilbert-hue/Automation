@@ -26,6 +26,57 @@ function mapChildGeographyToSelectedParent(
   return geography
 }
 
+function isSelectedSegmentInHierarchy(
+  hierarchy: DataRecord['segment_hierarchy'],
+  selectedSeg: string
+): boolean {
+  return (
+    hierarchy.level_1 === selectedSeg ||
+    hierarchy.level_2 === selectedSeg ||
+    hierarchy.level_3 === selectedSeg ||
+    hierarchy.level_4 === selectedSeg ||
+    hierarchy.level_5 === selectedSeg
+  )
+}
+
+/**
+ * Pick the best record value for a geography/segment group.
+ * When the user explicitly selected a parent segment, prefer its aggregated total
+ * over individual leaf children (e.g. Industrial Controllers total, not PLC only).
+ */
+function getRecordValueForGroup(
+  groupRecords: DataRecord[],
+  selectedSegments: string[],
+  year: number
+): number {
+  if (selectedSegments.length > 0) {
+    const matchingAggregated = groupRecords.find(
+      (r) => r.is_aggregated && selectedSegments.includes(r.segment)
+    )
+    if (matchingAggregated) {
+      return matchingAggregated.time_series[year] || 0
+    }
+  }
+
+  const leafRecord = groupRecords.find((r) => !r.is_aggregated)
+  if (leafRecord) {
+    return leafRecord.time_series[year] || 0
+  }
+
+  const bestRecord = groupRecords.reduce((best, current) => {
+    if (!best) return current
+    const currentLevel = current.aggregation_level ?? 0
+    const bestLevel = best.aggregation_level ?? 0
+    return currentLevel < bestLevel ? current : best
+  }, null as DataRecord | null)
+
+  if (bestRecord) {
+    return bestRecord.time_series[year] || 0
+  }
+
+  return groupRecords.reduce((sum, r) => sum + (r.time_series[year] || 0), 0)
+}
+
 /**
  * Calculate proportional distribution shares for geographies based on "By Region" data.
  * When Global-level data needs to be distributed across selected geographies,
@@ -423,11 +474,12 @@ export function filterData(
               }
             }
           } else {
-            // Check if this leaf's parent is one of the explicitly selected segments
-            // If so, the aggregated parent record is already included - skip the leaf to avoid double-counting
+            // If a selected parent segment is in this record's hierarchy, exclude leaf children
             const hierarchy = record.segment_hierarchy
-            const parentIsSelected = selectedLevel1Segments.some(selectedSeg =>
-              hierarchy.level_1 === selectedSeg
+            const parentIsSelected = selectedLevel1Segments.some(
+              (selectedSeg) =>
+                record.segment !== selectedSeg &&
+                isSelectedSegmentInHierarchy(hierarchy, selectedSeg)
             )
 
             if (parentIsSelected && !isExplicitlySelectedSegment) {
@@ -438,10 +490,10 @@ export function filterData(
             }
 
             // For other cases, check if this leaf belongs to any selected segment
-            const belongsToSelectedSegment = selectedLevel1Segments.some(selectedSeg =>
-              hierarchy.level_1 === selectedSeg ||
-              hierarchy.level_2 === selectedSeg ||
-              record.segment === selectedSeg
+            const belongsToSelectedSegment = selectedLevel1Segments.some(
+              (selectedSeg) =>
+                isSelectedSegmentInHierarchy(record.segment_hierarchy, selectedSeg) ||
+                record.segment === selectedSeg
             )
 
             if (!belongsToSelectedSegment) {
@@ -1574,8 +1626,96 @@ export function getUniqueSegments(records: DataRecord[]): string[] {
   return Array.from(segments)
 }
 
+function meanOverYearRange(
+  timeSeries: Record<number, number>,
+  startYear: number,
+  endYear: number
+): number {
+  let sum = 0
+  let count = 0
+  for (let year = startYear; year <= endYear; year++) {
+    sum += timeSeries[year] || 0
+    count++
+  }
+  return count > 0 ? sum / count : 0
+}
+
 /**
- * Prepare data for waterfall chart
+ * Calculate CAGR (%) between two years from a time series.
+ * Standard period: base year (2026) to forecast year (2033).
+ */
+export function calculateCAGR(
+  timeSeries: Record<number, number>,
+  startYear: number,
+  endYear: number
+): number {
+  const startVal = timeSeries[startYear] || 0
+  const endVal = timeSeries[endYear] || 0
+  const numYears = endYear - startYear
+  if (startVal <= 0 || endVal <= 0 || numYears <= 0) return 0
+  return (Math.pow(endVal / startVal, 1 / numYears) - 1) * 100
+}
+
+/**
+ * Compute per-geography market share using mean values over a year range.
+ * Share for each row = mean(segment for that geography) / mean(geography total for same level siblings) * 100
+ *
+ * Each geography is calculated independently so selecting Europe + U.S. gives:
+ *   Europe Hardware share = avg(Europe Hardware) / avg(Europe total at this level)
+ *   U.S. Hardware share    = avg(U.S. Hardware) / avg(U.S. total at this level)
+ */
+export function computeGeographySegmentShares(
+  tableRecords: DataRecord[],
+  allRecords: DataRecord[],
+  segmentType: string,
+  startYear: number,
+  endYear: number
+): Map<string, number> {
+  const shareKey = (geography: string, segment: string) => `${geography}::${segment}`
+
+  if (tableRecords.length === 0) {
+    return new Map()
+  }
+
+  const aggregationLevels = tableRecords
+    .map((r) => r.aggregation_level)
+    .filter((level): level is number => level !== null && level !== undefined)
+
+  const aggregationLevel =
+    aggregationLevels.length > 0 ? Math.min(...aggregationLevels) : 2
+
+  const geoTotals = new Map<string, number>()
+  const geoSegmentMeans = new Map<string, number>()
+
+  const denominatorRecords = allRecords.filter(
+    (r) =>
+      r.segment_type === segmentType &&
+      r.aggregation_level === aggregationLevel
+  )
+
+  denominatorRecords.forEach((record) => {
+    const mean = meanOverYearRange(record.time_series, startYear, endYear)
+    const key = shareKey(record.geography, record.segment)
+    geoSegmentMeans.set(key, mean)
+    geoTotals.set(
+      record.geography,
+      (geoTotals.get(record.geography) || 0) + mean
+    )
+  })
+
+  const shares = new Map<string, number>()
+
+  tableRecords.forEach((record) => {
+    const key = shareKey(record.geography, record.segment)
+    const segmentMean = meanOverYearRange(record.time_series, startYear, endYear)
+    const geoTotal = geoTotals.get(record.geography) || 0
+    shares.set(key, geoTotal > 0 ? (segmentMean / geoTotal) * 100 : 0)
+  })
+
+  return shares
+}
+
+/**
  * Shows contribution breakdown from start to end value
  */
 export function prepareWaterfallData(
@@ -1962,20 +2102,7 @@ export function prepareIntelligentMultiLevelData(
       // Calculate total from Global records
       let globalTotal = 0
       segmentGroups.forEach((groupRecords) => {
-        const leafRecord = groupRecords.find(r => !r.is_aggregated)
-        if (leafRecord) {
-          globalTotal += leafRecord.time_series[year] || 0
-        } else {
-          const bestRecord = groupRecords.reduce((best, current) => {
-            if (!best) return current
-            const currentLevel = current.aggregation_level ?? 0
-            const bestLevel = best.aggregation_level ?? 0
-            return currentLevel < bestLevel ? current : best
-          }, null as DataRecord | null)
-          if (bestRecord) {
-            globalTotal += bestRecord.time_series[year] || 0
-          }
-        }
+        globalTotal += getRecordValueForGroup(groupRecords, selectedLevel1Segments, year)
       })
 
       // Distribute Global data proportionally based on "By Region" market shares
@@ -2036,52 +2163,12 @@ export function prepareIntelligentMultiLevelData(
           sum + (r.time_series[year] || 0), 0
         )
       } else {
-        // Standard logic for non-Level 1 selections
-        const leafRecord = groupRecords.find(r => !r.is_aggregated)
-
-        if (leafRecord) {
-          // Use leaf record - most granular and accurate
-          dataPoint[key] = leafRecord.time_series[year] || 0
-        } else {
-          // No leaf record - find best aggregated record
-          // If segments are selected, prefer aggregated records that match
-          let bestRecord: DataRecord | null = null
-
-          if (segments.length > 0) {
-            // Find aggregated record that matches selected segment level
-            const selectedSegmentLevel = determineAggregationLevel(
-              records,
-              segments,
-              filters.segmentType
-            )
-
-            if (selectedSegmentLevel !== null) {
-              bestRecord = groupRecords.find(r =>
-                r.aggregation_level === selectedSegmentLevel
-              ) || null
-            }
-          }
-
-          // Fallback: use the most granular aggregated record
-          if (!bestRecord) {
-            bestRecord = groupRecords.reduce((best, current) => {
-              if (!best) return current
-              // Prefer lower aggregation level (more granular)
-              const currentLevel = current.aggregation_level ?? 0
-              const bestLevel = best.aggregation_level ?? 0
-              return currentLevel < bestLevel ? current : best
-            }, null as DataRecord | null)
-          }
-
-          if (bestRecord) {
-            dataPoint[key] = bestRecord.time_series[year] || 0
-          } else {
-            // Last resort: sum all records
-            dataPoint[key] = groupRecords.reduce((sum, r) =>
-              sum + (r.time_series[year] || 0), 0
-          )
-          }
-        }
+        // Prefer explicitly selected parent segment totals over arbitrary leaf children
+        dataPoint[key] = getRecordValueForGroup(
+          groupRecords,
+          selectedLevel1Segments,
+          year
+        )
       }
     })
 

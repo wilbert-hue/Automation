@@ -1140,26 +1140,14 @@ async function processSegmentTypeAsync(
         timeSeries[year] = data[yearStr] !== null && data[yearStr] !== undefined ? (data[yearStr] as number) : 0
       })
       
-      // Parse CAGR - it might be a string like "5.2%" or a number
-      // If not provided in data, calculate from time series
+      // CAGR: use exact value from sheet (stored as decimal, e.g. 0.0704 = 7.04%)
       let cagr = 0
       if (data.CAGR !== null && data.CAGR !== undefined) {
         if (typeof data.CAGR === 'string') {
-          // Extract number from string like "5.2%" or "5.2"
-          const cagrStr = data.CAGR.replace('%', '').trim()
-          cagr = parseFloat(cagrStr) || 0
+          const parsed = parseFloat(data.CAGR.replace('%', '').trim()) || 0
+          cagr = parsed * 100
         } else if (typeof data.CAGR === 'number') {
-          cagr = data.CAGR
-        }
-      } else {
-        // Calculate CAGR from base year (2023) to forecast year
-        const cagrStartYear = allYears[0] + 4 // Base year = 2023 for 2019-2031 data
-        const cagrEndYear = allYears[allYears.length - 1]
-        const startVal = timeSeries[cagrStartYear] || 0
-        const endVal = timeSeries[cagrEndYear] || 0
-        const numYears = cagrEndYear - cagrStartYear
-        if (startVal > 0 && endVal > 0 && numYears > 0) {
-          cagr = (Math.pow(endVal / startVal, 1 / numYears) - 1) * 100
+          cagr = data.CAGR * 100
         }
       }
       
@@ -1266,11 +1254,57 @@ export async function processJsonDataAsync(
       throw new Error('No geographies found in any data source. Please check your JSON structure.')
     }
 
-    // Extract regions AND countries from "By Region" segment type as additional geographies
+    // Merge all geographies present in value/volume data (countries, regions, etc.)
+    if (valueData && typeof valueData === 'object') {
+      Object.keys(valueData).forEach((geo) => {
+        if (!geographies.includes(geo)) {
+          geographies.push(geo)
+        }
+      })
+    }
+    if (volumeData && typeof volumeData === 'object') {
+      Object.keys(volumeData).forEach((geo) => {
+        if (!geographies.includes(geo)) {
+          geographies.push(geo)
+        }
+      })
+    }
+
+    // Extract regions AND countries from "By Region" / "By Country" segment types
     // This builds a full geography hierarchy: Global > Regions > Countries
     const regionGeographies: string[] = []
     const regionToCountries: Record<string, string[]> = {}
     const allCountries: string[] = []
+
+    const isYearKey = (key: string) => /^\d{4}$/.test(key)
+
+    const addCountriesForRegion = (region: string, countries: string[]) => {
+      if (countries.length === 0) return
+      if (!regionGeographies.includes(region)) {
+        regionGeographies.push(region)
+      }
+      regionToCountries[region] = countries
+      countries.forEach((country) => {
+        if (!allCountries.includes(country)) {
+          allCountries.push(country)
+        }
+      })
+    }
+
+    const extractCountriesFromByCountry = (sourceData: RawJsonData) => {
+      for (const geo of Object.keys(sourceData)) {
+        const byCountry = sourceData[geo]?.['By Country']
+        if (!byCountry || typeof byCountry !== 'object') continue
+
+        const countries = Object.keys(byCountry).filter(
+          (key) => !isYearKey(key) && typeof byCountry[key] === 'object'
+        )
+        if (countries.length > 0) {
+          addCountriesForRegion(geo, countries)
+        }
+      }
+    }
+
     for (const topGeo of geographies) {
       const geoData = structureData[topGeo]
       if (geoData && typeof geoData === 'object') {
@@ -1279,42 +1313,41 @@ export async function processJsonDataAsync(
         if (byRegionData && typeof byRegionData === 'object') {
           // Extract region names (first level keys under "By Region")
           const regions = Object.keys(byRegionData).filter(key => {
+            if (isYearKey(key)) return false
             const value = byRegionData[key]
             return value && typeof value === 'object' && !Array.isArray(value)
           })
           regions.forEach(region => {
-            if (!regionGeographies.includes(region) && !geographies.includes(region)) {
+            if (!regionGeographies.includes(region)) {
               regionGeographies.push(region)
             }
             // Extract countries under each region (second level keys, excluding the region name itself)
             const regionData = byRegionData[region]
             if (regionData && typeof regionData === 'object') {
               const countries = Object.keys(regionData).filter(key => {
-                return key !== region && typeof regionData[key] === 'object' && !Array.isArray(regionData[key])
+                return !isYearKey(key) && key !== region && typeof regionData[key] === 'object' && !Array.isArray(regionData[key])
               })
-              if (countries.length > 0) {
-                regionToCountries[region] = countries
-                countries.forEach(country => {
-                  if (!allCountries.includes(country)) {
-                    allCountries.push(country)
-                  }
-                })
-              }
+              addCountriesForRegion(region, countries)
             }
           })
         }
       }
     }
 
-    // Add regions and countries to geographies list
+    // Regional geographies often expose countries via "By Country" instead of nested "By Region"
+    extractCountriesFromByCountry(structureData)
+    if (valueData) {
+      extractCountriesFromByCountry(valueData)
+    }
+
+    // Add regions and countries to geographies list (deduplicated)
     if (regionGeographies.length > 0) {
       console.log(`Found ${regionGeographies.length} regions from "By Region":`, regionGeographies)
-      geographies = [...geographies, ...regionGeographies]
     }
     if (allCountries.length > 0) {
       console.log(`Found ${allCountries.length} countries from "By Region":`, allCountries)
-      geographies = [...geographies, ...allCountries]
     }
+    geographies = Array.from(new Set([...geographies, ...regionGeographies, ...allCountries]))
 
     console.log(`Found ${geographies.length} total geographies:`, geographies)
     const geographySet = new Set(geographies)
@@ -1472,9 +1505,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Container Liner Market',
+      market_name: ' Industrial Automation Systems Market',
       market_type: 'Market Analysis',
-      industry: 'Container Liners & Bulk Packaging',
+      industry: 'Industrial Automation Systems',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,
@@ -1483,7 +1516,7 @@ export async function processJsonDataAsync(
       forecast_years: allYears.filter(y => y > historicalEndYear),
       currency: 'USD',
       value_unit: 'Million',
-      volume_unit: 'Million Units',
+      volume_unit: 'Thousand Units',
       has_value: valueRecords.length > 0,
       has_volume: volumeRecords.length > 0,
     }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useDashboardStore } from '@/lib/store'
-import { filterData } from '@/lib/data-processor'
+import { filterData, computeGeographySegmentShares } from '@/lib/data-processor'
 import { ArrowUp, ArrowDown, Download } from 'lucide-react'
 
 interface ComparisonTableProps {
@@ -26,22 +26,18 @@ export function ComparisonTable({ title, height = 600 }: ComparisonTableProps) {
     // Filter data
     const filtered = filterData(dataset, filters)
 
-    // Get the selected year (use base year or middle of range)
+    // Get the selected year for Value column (middle of filter range)
     const year = filters.yearRange[0] + Math.floor((filters.yearRange[1] - filters.yearRange[0]) / 2)
     const startYear = filters.yearRange[0]
     const endYear = filters.yearRange[1]
 
-    // Helper function to parse CAGR (handles string, number, or null)
-    const parseCAGR = (cagr: any): number => {
-      if (cagr === null || cagr === undefined) return 0
-      if (typeof cagr === 'number') return cagr
-      if (typeof cagr === 'string') {
-        // Extract number from string like "5.2%" or "5.2"
-        const cagrStr = cagr.replace('%', '').trim()
-        return parseFloat(cagrStr) || 0
-      }
-      return 0
-    }
+    const shareMap = computeGeographySegmentShares(
+      filtered,
+      dataset,
+      filters.segmentType,
+      startYear,
+      endYear
+    )
 
     // Transform to table format
     return filtered.map(record => ({
@@ -51,11 +47,11 @@ export function ComparisonTable({ title, height = 600 }: ComparisonTableProps) {
       currentValue: record.time_series[year] || 0,
       startValue: record.time_series[startYear] || 0,
       endValue: record.time_series[endYear] || 0,
-      growth: record.time_series[startYear] > 0 
+      growth: record.time_series[startYear] > 0
         ? (((record.time_series[endYear] || 0) - (record.time_series[startYear] || 0)) / record.time_series[startYear] * 100)
         : 0,
-      cagr: parseCAGR(record.cagr),
-      marketShare: record.market_share || 0,
+      cagr: record.cagr ?? 0,
+      marketShare: shareMap.get(`${record.geography}::${record.segment}`) ?? 0,
       sparkline: Object.entries(record.time_series)
         .filter(([y]) => parseInt(y) >= startYear && parseInt(y) <= endYear)
         .sort(([a], [b]) => parseInt(a) - parseInt(b))
@@ -161,7 +157,7 @@ export function ComparisonTable({ title, height = 600 }: ComparisonTableProps) {
             {title || 'Data Comparison Table'}
           </h3>
           <p className="text-sm text-black mt-1">
-            Year: {year} | Values in {valueUnit}
+            Year: {year} | Values in {valueUnit} | Share % mean ({filters.yearRange[0]}–{filters.yearRange[1]})
           </p>
         </div>
         <button
